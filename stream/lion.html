@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyWallet Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --primary:#2b6cb0;
+    --secondary:#1e4f91;
+    --accent:#2f9e44;
+    --background:#e9eef3;
+}
+
+/* THEMES */
+.blue{
+    --primary:#2b6cb0;
+    --secondary:#1e4f91;
+    --accent:#2f9e44;
+}
+
+.green{
+    --primary:#2f9e44;
+    --secondary:#237a35;
+    --accent:#1e4f91;
+}
+
+.purple{
+    --primary:#6b46c1;
+    --secondary:#4c1d95;
+    --accent:#f97316;
+}
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--background);
+}
+
+/* NAVBAR */
+.navbar{
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+}
+
+/* BALANCE */
+.balance-section{
+    text-align:center;
+    padding:40px 0;
+}
+
+.balance-section h1{
+    font-size:48px;
+    margin:10px 0;
+}
+
+/* FORMS */
+.forms{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:0 40px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    width:300px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+.card button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.deposit{ background:var(--accent); }
+.send{ background:var(--primary); }
+.withdraw{ background:var(--secondary); }
+
+/* TABLE */
+.transactions{
+    margin:40px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    text-align:left;
+}
+
+th{
+    background:#f1f5f9;
+}
+
+.positive{ color:#2f9e44; font-weight:bold; }
+.negative{ color:#dc2626; font-weight:bold; }
+
+/* THEME BUTTONS */
+.theme-buttons{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.theme-buttons button{
+    padding:8px 15px;
+    margin:5px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    color:white;
+}
+
+.blue-btn{ background:#2b6cb0; }
+.green-btn{ background:#2f9e44; }
+.purple-btn{ background:#6b46c1; }
+
+/* RESPONSIVE */
+@media (max-width:768px){
+    .navbar{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .forms{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .card{
+        width:90%;
+    }
+
+    .transactions{
+        margin:20px;
+        overflow-x:auto;
+    }
+
+    table{
+        min-width:600px;
+    }
+
+    .balance-section h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+<body class="blue">
+
+<div class="navbar">
+    <h2><i class="fa-solid fa-wallet"></i> MyWallet</h2>
+    <div>Hello, John!</div>
+</div>
+
+<div class="theme-buttons">
+    <button class="blue-btn" onclick="setTheme('blue')">Blue</button>
+    <button class="green-btn" onclick="setTheme('green')">Green</button>
+    <button class="purple-btn" onclick="setTheme('purple')">Purple</button>
+</div>
+
+<div class="balance-section">
+    <p>Account Balance</p>
+    <h1 id="balance">$1,250.00</h1>
+</div>
+
+<div class="forms">
+
+    <div class="card">
+        <h3>Deposit Funds</h3>
+        <input type="number" id="depositAmount" placeholder="Amount">
+        <button class="deposit" onclick="depositMoney()">Deposit</button>
+    </div>
+
+    <div class="card">
+        <h3>Send Money</h3>
+        <input type="text" id="recipient" placeholder="Recipient Email">
+        <input type="number" id="sendAmount" placeholder="Amount">
+        <button class="send" onclick="sendMoney()">Send</button>
+    </div>
+
+    <div class="card">
+        <h3>Withdraw Funds</h3>
+        <input type="number" id="withdrawAmount" placeholder="Amount">
+        <button class="withdraw" onclick="withdrawMoney()">Withdraw</button>
+    </div>
+
+</div>
+
+<div class="transactions">
+    <h3>Recent Transactions</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Details</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody id="transactionTable">
+        </tbody>
+    </table>
+</div>
+
+<script>
+let balance = 1250;
+
+function updateBalance(){
+    document.getElementById("balance").innerText =
+        "$" + balance.toLocaleString(undefined,{minimumFractionDigits:2});
+}
+
+function addTransaction(type, details, amount, isPositive){
+    const table = document.getElementById("transactionTable");
+    const row = table.insertRow(0);
+    const date = new Date().toISOString().split("T")[0];
+
+    row.insertCell(0).innerText = date;
+    row.insertCell(1).innerText = type;
+    row.insertCell(2).innerText = details;
+
+    const amountCell = row.insertCell(3);
+    amountCell.innerText = (isPositive?"+ $":"- $") + amount.toFixed(2);
+    amountCell.className = isPositive ? "positive":"negative";
+}
+
+function depositMoney(){
+    const amount = parseFloat(document.getElementById("depositAmount").value);
+    if(amount>0){
+        balance+=amount;
+        updateBalance();
+        addTransaction("Deposit","Funds added",amount,true);
+        alert("Deposit successful!");
+    }else alert("Enter valid amount!");
+}
+
+function withdrawMoney(){
+    const amount = parseFloat(document.getElementById("withdrawAmount").value);
+    if(amount>0 && amount<=balance){
+        balance-=amount;
+        updateBalance();
+        addTransaction("Withdraw","Withdrawal to bank",amount,false);
+        alert("Withdrawal successful!");
+    }else alert("Invalid amount or insufficient balance!");
+}
+
+function sendMoney(){
+    const recipient=document.getElementById("recipient").value;
+    const amount=parseFloat(document.getElementById("sendAmount").value);
+
+    if(recipient && amount>0 && amount<=balance){
+        balance-=amount;
+        updateBalance();
+        addTransaction("Sent","To: "+recipient,amount,false);
+        alert("Money sent successfully!");
+    }else alert("Check details or insufficient balance!");
+}
+
+/* THEME SWITCHER */
+function setTheme(theme){
+    document.body.className = theme;
+}
+
+updateBalance();
+</script>
+
+</body>
+</html>

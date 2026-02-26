@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameWave Streaming</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #111;
+  color: white;
+  padding-bottom: 120px;
+}
+
+/* HEADER */
+header{
+  background:#000;
+  padding:15px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+header h2{
+  color:#00ffcc;
+  margin:0;
+}
+
+/* SECTIONS */
+.section {
+  padding: 25px;
+  display: none;
+}
+
+/* STREAM CARDS */
+.card-container{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.card{
+  background:#1c1c1c;
+  width:180px;
+  border-radius:10px;
+  overflow:hidden;
+  transition:0.3s;
+}
+.card img{
+  width:100%;
+}
+.card:hover{
+  transform:scale(1.05);
+}
+.card p{
+  padding:10px;
+  margin:0;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: black;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+}
+
+.nav-item {
+  text-align: center;
+  cursor: pointer;
+  font-size: 11px;
+  color: gray;
+}
+
+.nav-item i {
+  font-size: 20px;
+  display: block;
+}
+
+.active { color:white; }
+
+/* SEARCH */
+.search-box input {
+  padding: 10px;
+  width: 250px;
+  border-radius: 5px;
+  border: none;
+}
+
+/* FORMS */
+input {
+  padding: 10px;
+  margin: 5px 0;
+  width: 220px;
+}
+button {
+  padding: 10px;
+  cursor:pointer;
+}
+button:hover{
+  background:#00ffcc;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#000;
+  margin-top:30px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(180deg,#0f0f1a,#050508);
+  color: #ffffff;
+  padding-bottom: 120px;
+}
+
+/* HEADER */
+header{
+  background: linear-gradient(90deg,#00ffcc,#0099ff);
+  padding:15px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+header h2{
+  color:#000;
+  margin:0;
+  letter-spacing:2px;
+}
+
+/* SECTIONS */
+.section {
+  padding: 25px;
+  display: none;
+}
+
+/* STREAM CARDS */
+.card-container{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.card{
+  background:#1b1b2f;
+  width:180px;
+  border-radius:12px;
+  overflow:hidden;
+  transition:0.3s;
+  box-shadow:0 0 10px rgba(0,255,204,0.3);
+}
+.card img{
+  width:100%;
+}
+.card:hover{
+  transform:scale(1.06);
+  box-shadow:0 0 18px rgba(0,153,255,0.6);
+}
+.card p{
+  padding:10px;
+  margin:0;
+  color:#00ffcc;
+}
+
+/* BUTTONS */
+button{
+  background:#00ffcc;
+  border:none;
+  border-radius:6px;
+  font-weight:bold;
+  padding:10px;
+}
+button:hover{
+  background:#0099ff;
+  color:white;
+}
+
+/* INPUTS */
+input{
+  padding:10px;
+  margin:5px 0;
+  width:220px;
+  border-radius:6px;
+  border:none;
+  outline:none;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background:#0a0a0f;
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+  border-top:1px solid #00ffcc33;
+}
+.nav-item{
+  text-align:center;
+  cursor:pointer;
+  font-size:11px;
+  color:#888;
+  transition:0.3s;
+}
+.nav-item i{
+  font-size:20px;
+  display:block;
+}
+.nav-item:hover{
+  color:#00ffcc;
+  transform:scale(1.1);
+}
+.active{
+  color:#00ffcc;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#000;
+  color:#00ffcc;
+  border-top:1px solid #0099ff44;
+  margin-top:30px;
+}
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(90deg,#7b2cff,#ff2fd8);
+  display:flex;
+  justify-content:space-around;
+  padding:12px 0;
+  box-shadow:0 -3px 20px rgba(255,47,216,0.5);
+}
+
+.nav-item{
+  text-align:center;
+  cursor:pointer;
+  font-size:11px;
+  color:#1a0033;
+  transition:0.3s;
+  font-weight:bold;
+}
+
+.nav-item i{
+  font-size:20px;
+  display:block;
+}
+
+.nav-item:hover{
+  color:white;
+  transform:scale(1.15);
+}
+
+.active{
+  color:white;
+}
+
+
+
+
+/* your other CSS above ... */
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#000;
+  color:#00ffcc;
+  border-top:1px solid #0099ff44;
+  margin-top:30px;
+}
+
+/* SEARCH ICON STYLE — ADD THIS PART */
+.nav-item.search i{
+  color:#ffcc00;
+  font-size:22px;
+  text-shadow:0 0 8px #ffcc00, 0 0 16px #ffaa00;
+}
+
+/* SEARCH ICON PREMIUM STYLE */
+.nav-item.search i{
+  color:#ffcc00;
+  font-size:24px;
+  background:rgba(255,204,0,0.15);
+  padding:8px;
+  border-radius:50%;
+  box-shadow:0 0 10px #ffcc00, 0 0 25px #ffaa00;
+  transition:0.3s;
+}
+
+/* HOVER EFFECT */
+.nav-item.search:hover i{
+  color:white;
+  background:#ffcc00;
+  box-shadow:0 0 20px #ffcc00, 0 0 40px #ffaa00;
+  transform:scale(1.2);
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>GameWave 🎮</h2>
+</header>
+
+<!-- HOME -->
+<div id="home" class="section" style="display:block;">
+  <h1>Welcome</h1>
+  <p>Top Streams Today</p>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="https://via.placeholder.com/200x120">
+      <p>Battle Arena – 3K Views</p>
+    </div>
+    <div class="card">
+      <img src="https://via.placeholder.com/200x120">
+      <p>Football Live – 2K Views</p>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE -->
+<div id="live" class="section">
+  <h1>Live Streams</h1>
+  <video width="300" controls>
+    <source src="sample.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- SEARCH -->
+<div id="search" class="sectiohttp://127.0.0.1:5501/nzenu.htmln">
+  <h1>Search Streams</h1>
+  <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="Search...">
+  <div class="card-container" id="cardList">
+    <div class="card"><p>Battle Arena</p></div>
+    <div class="card"><p>Football Live</p></div>
+    <div class="card"><p>Music Show</p></div>
+  </div>
+</div>
+
+<!-- CATEGORY -->
+<div id="category" class="section">
+  <h1>Categories</h1>
+  <ul>
+    <li>Action Games</li>
+    <li>Sports</li>
+    <li>Music</li>
+    <li>Esports</li>
+  </ul>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="section">
+  <h1>User Account</h1>
+
+  <div id="loginArea">
+    <input id="username" placeholder="Username"><br>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div id="userArea" style="display:none;">
+    <p id="welcomeUser"></p>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 GameWave | Contact | Privacy
+</footer>
+
+<!-- NAV -->
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="openPage('home',this)">
+    <i class="fa-solid fa-house"></i>Home
+  </div>
+  <div class="nav-item" onclick="openPage('live',this)">
+    <i class="fa-solid fa-video"></i>Live
+  </div>
+  <div class="nav-item" onclick="openPage('search',this)">
+    <i class="fa-solid fa-magnifying-glass"></i>Search
+  </div>
+  <div class="nav-item" onclick="openPage('category',this)">
+    <i class="fa-solid fa-layer-group"></i>Categories
+  </div>
+  <div class="nav-item" onclick="openPage('profile',this)">
+    <i class="fa-solid fa-user"></i>Profile
+  </div>
+</div>
+
+<script>
+function openPage(id, element){
+  document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+
+  document.querySelectorAll(".nav-item").forEach(i=>i.classList.remove("active"));
+  element.classList.add("active");
+}
+
+function filterCards(){
+  let input=document.getElementById("searchInput").value.toLowerCase();
+  let cards=document.querySelectorAll("#cardList .card");
+  cards.forEach(card=>{
+    card.style.display=card.innerText.toLowerCase().includes(input) ? "block":"none";
+  });
+}
+
+function login(){
+  let user=document.getElementById("username").value;
+  if(user!=""){
+    document.getElementById("loginArea").style.display="none";
+    document.getElementById("userArea").style.display="block";
+    document.getElementById("welcomeUser").innerText="Welcome "+user;
+  }
+}
+
+function logout(){
+  document.getElementById("loginArea").style.display="block";
+  document.getElementById("userArea").style.display="none";
+}
+</script>
+
+</body>
+</html>

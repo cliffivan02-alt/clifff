@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Game Streaming Website</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #111;
+  color: white;
+  padding-bottom: 100px;
+}
+
+.section {
+  padding: 40px;
+  display: none;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: black;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.nav-item {
+  text-align: center;
+  cursor: pointer;
+  font-size: 11px;
+  color: gray;
+  transition: 0.3s;
+}
+
+.nav-item i {
+  font-size: 20px;
+  display: block;
+}
+
+/* COLORS */
+.home i { color: #00ffcc; }
+.live i { color: #ff4444; }
+.search i { color: #ff66ff; }
+.category i { color: #66ff66; }
+.profile i { color: #4da6ff; }
+
+.nav-item:hover {
+  transform: scale(1.15);
+}
+
+.active {
+  color: white;
+}
+
+/* SEARCH */
+.search-box input {
+  padding: 10px;
+  width: 250px;
+  border-radius: 5px;
+  border: none;
+}
+
+/* FORMS */
+input {
+  padding: 10px;
+  margin: 5px 0;
+  width: 220px;
+}
+
+button {
+  padding: 10px 15px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.form-switch button {
+  background: #00ffcc;
+  border: none;
+  margin-right: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="section" style="display:block;">
+  <h1>Home</h1>
+  <p>Welcome to GameStream 🎮</p>
+</div>
+
+<!-- LIVE -->
+<div id="live" class="section">
+  <h1>Live Streams</h1>
+  <video width="300" controls>
+    <source src="sample.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- SEARCH -->
+<div id="search" class="section">
+  <h1>Search Streams</h1>
+  <div class="search-box">
+    <input type="text" placeholder="Search games or streamers...">
+  </div>
+</div>
+
+<!-- CATEGORY -->
+<div id="category" class="section">
+  <h1>Categories</h1>
+  <ul>
+    <li>Action Games</li>
+    <li>Sports</li>
+    <li>Music</li>
+    <li>Esports</li>
+  </ul>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="section">
+  <h1>User Account</h1>
+
+  <div class="form-switch">
+    <button onclick="showLogin()">Login</button>
+    <button onclick="showRegister()">Register</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginForm">
+    <input type="text" placeholder="Username"><br>
+    <input type="password" placeholder="Password"><br>
+    <button>Login</button>
+  </div>
+
+  
+
+  <!-- REGISTER -->
+  <div id="registerForm" style="display:none;">
+    <input type="text" placeholder="Username"><br>
+    <input type="email" placeholder="Email"><br>
+    <input type="password" placeholder="Password"><br>
+    <button>Register</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="bottom-nav">
+
+  <div class="nav-item home active" onclick="openPage('home',this)">
+    <i class="fa-solid fa-house"></i>
+    Home
+  </div>
+
+  <div class="nav-item live" onclick="openPage('live',this)">
+    <i class="fa-solid fa-video"></i>
+    Live
+  </div>
+
+  <div class="nav-item search" onclick="openPage('search',this)">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Search
+  </div>
+
+  <div class="nav-item category" onclick="openPage('category',this)">
+    <i class="fa-solid fa-layer-group"></i>
+    Categories
+  </div>
+
+  <div class="nav-item profile" onclick="openPage('profile',this)">
+    <i class="fa-solid fa-user"></i>
+    Profile
+  </div>
+
+</div>
+
+<script>
+function openPage(id, element){
+  document.querySelectorAll(".section").forEach(sec=>{
+    sec.style.display="none";
+  });
+  document.getElementById(id).style.display="block";
+
+  document.querySelectorAll(".nav-item").forEach(item=>{
+    item.classList.remove("active");
+  });
+  element.classList.add("active");
+}
+
+function showLogin(){
+  document.getElementById("loginForm").style.display="block";
+  document.getElementById("registerForm").style.display="none";
+}
+
+function showRegister(){
+  document.getElementById("loginForm").style.display="none";
+  document.getElementById("registerForm").style.display="block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SmartPay Rwanda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0f172a;
+  color:white;
+}
+
+/* NAVBAR */
+nav{
+  background:#1e293b;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#38bdf8;
+}
+
+nav button{
+  padding:8px 15px;
+  background:#38bdf8;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+  padding:20px;
+  max-width:400px;
+  margin:auto;
+}
+
+/* FORMS */
+form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:20px;
+}
+
+input, select{
+  padding:10px;
+  border-radius:5px;
+  border:none;
+}
+
+button{
+  padding:10px;
+  border:none;
+  border-radius:5px;
+  background:#38bdf8;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.hidden{
+  display:none;
+}
+
+/* DASHBOARD */
+.dashboard{
+  text-align:center;
+}
+
+.card{
+  background:#1e293b;
+  padding:15px;
+  margin:10px 0;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">SmartPay Rwanda</div>
+  <div>
+    <button onclick="showLogin()">Login</button>
+    <button onclick="showRegister()">Register</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginBox">
+  <h2>Login</h2>
+  <form onsubmit="login(event)">
+    <input type="email" id="loginEmail" placeholder="Enter Email" required>
+    <input type="password" id="loginPassword" placeholder="Enter Password" required>
+    <button type="submit">Login</button>
+  </form>
+  <button onclick="googleLogin()">Login with Google</button>
+</div>
+
+<!-- REGISTER -->
+<div id="registerBox" class="hidden">
+  <h2>Register</h2>
+  <form onsubmit="register(event)">
+    <input type="email" id="regEmail" placeholder="Enter Email" required>
+    <input type="password" id="regPassword" placeholder="Enter Password" required>
+    <button type="submit">Register</button>
+  </form>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden dashboard">
+
+  <h2>Welcome <span id="userEmail"></span></h2>
+  <h3>Balance: <span id="balance">0</span> RWF</h3>
+
+  <!-- Deposit -->
+  <div class="card">
+    <h3>Deposit</h3>
+    <form onsubmit="deposit(event)">
+      <input type="number" id="depositAmount" placeholder="Amount" required>
+      <select id="depositMethod">
+        <option>MoMo Pay</option>
+        <option>Airtel Money</option>
+        <option>eKash</option>
+      </select>
+      <button type="submit">Deposit</button>
+    </form>
+  </div>
+
+  <!-- Withdraw -->
+  <div class="card">
+    <h3>Withdraw</h3>
+    <form onsubmit="withdraw(event)">
+      <input type="number" id="withdrawAmount" placeholder="Amount" required>
+      <button type="submit">Withdraw</button>
+    </form>
+  </div>
+
+  <!-- Smart Transfer -->
+  <div class="card">
+    <h3>Smart Transfer</h3>
+    <form onsubmit="transfer(event)">
+      <input type="email" id="transferEmail" placeholder="Receiver Email" required>
+      <input type="number" id="transferAmount" placeholder="Amount" required>
+      <button type="submit">Transfer</button>
+    </form>
+  </div>
+
+  <button onclick="logout()">Logout</button>
+
+</div>
+</div>
+
+<script>
+let balance = 0;
+
+// SWITCH FORMS
+function showLogin(){
+  loginBox.classList.remove("hidden");
+  registerBox.classList.add("hidden");
+}
+
+function showRegister(){
+  registerBox.classList.remove("hidden");
+  loginBox.classList.add("hidden");
+}
+
+// REGISTER
+function register(e){
+  e.preventDefault();
+
+  const email = regEmail.value;
+  const password = regPassword.value;
+
+  localStorage.setItem(email,password);
+  alert("Account Created Successfully!");
+  showLogin();
+}
+
+// LOGIN
+function login(e){
+  e.preventDefault();
+
+  const email = loginEmail.value;
+  const password = loginPassword.value;
+
+  const savedPassword = localStorage.getItem(email);
+
+  if(savedPassword === password){
+    enterDashboard(email);
+  }else{
+    alert("Invalid Email or Password");
+  }
+}
+
+// GOOGLE LOGIN (SIMULATION)
+function googleLogin(){
+  const email = prompt("Enter Google Email:");
+  if(email){
+    enterDashboard(email);
+  }
+}
+
+// ENTER DASHBOARD
+function enterDashboard(email){
+  loginBox.classList.add("hidden");
+  registerBox.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  userEmail.innerText = email;
+}
+
+// DEPOSIT
+function deposit(e){
+  e.preventDefault();
+  const amount = parseInt(depositAmount.value);
+  balance += amount;
+  updateBalance();
+  alert("Deposit Successful");
+}
+
+// WITHDRAW
+function withdraw(e){
+  e.preventDefault();
+  const amount = parseInt(withdrawAmount.value);
+
+  if(amount > balance){
+    alert("Insufficient Balance");
+    return;
+  }
+
+  balance -= amount;
+  updateBalance();
+  alert("Withdraw Successful");
+}
+
+// TRANSFER
+function transfer(e){
+  e.preventDefault();
+  const amount = parseInt(transferAmount.value);
+
+  if(amount > balance){
+    alert("Insufficient Balance");
+    return;
+  }
+
+  balance -= amount;
+  updateBalance();
+  alert("Transfer Sent Successfully");
+}
+
+function updateBalance(){
+  document.getElementById("balance").innerText = balance;
+}
+
+// LOGOUT
+function logout(){
+  location.reload();
+}
+</script>
+
+</body>
+</html>

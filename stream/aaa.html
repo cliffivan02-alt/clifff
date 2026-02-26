@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SmartPay Rwanda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0f172a;
+  color:white;
+}
+
+/* NAVBAR */
+nav{
+  background:#1e293b;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#38bdf8;
+}
+
+nav button{
+  padding:8px 15px;
+  background:#38bdf8;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+  padding:20px;
+  max-width:400px;
+  margin:auto;
+}
+
+/* FORMS */
+form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:20px;
+}
+
+input, select{
+  padding:10px;
+  border-radius:5px;
+  border:none;
+}
+
+button{
+  padding:10px;
+  border:none;
+  border-radius:5px;
+  background:#38bdf8;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.hidden{
+  display:none;
+}
+
+/* DASHBOARD */
+.dashboard{
+  text-align:center;
+}
+
+.card{
+  background:#1e293b;
+  padding:15px;
+  margin:10px 0;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">SmartPay Rwanda</div>
+  <div>
+    <button onclick="showLogin()">Login</button>
+    <button onclick="showRegister()">Register</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginBox">
+  <h2>Login</h2>
+  <form onsubmit="login(event)">
+    <input type="email" id="loginEmail" placeholder="Enter Email" required>
+    <input type="password" id="loginPassword" placeholder="Enter Password" required>
+    <button type="submit">Login</button>
+  </form>
+  <button onclick="googleLogin()">Login with Google</button>
+</div>
+
+<!-- REGISTER -->
+<div id="registerBox" class="hidden">
+  <h2>Register</h2>
+  <form onsubmit="register(event)">
+    <input type="email" id="regEmail" placeholder="Enter Email" required>
+    <input type="password" id="regPassword" placeholder="Enter Password" required>
+    <button type="submit">Register</button>
+  </form>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden dashboard">
+
+  <h2>Welcome <span id="userEmail"></span></h2>
+  <h3>Balance: <span id="balance">0</span> RWF</h3>
+
+  <!-- Deposit -->
+  <div class="card">
+    <h3>Deposit</h3>
+    <form onsubmit="deposit(event)">
+      <input type="number" id="depositAmount" placeholder="Amount" required>
+      <select id="depositMethod">
+        <option>MoMo Pay</option>
+        <option>Airtel Money</option>
+        <option>eKash</option>
+      </select>
+      <button type="submit">Deposit</button>
+    </form>
+  </div>
+
+  <!-- Withdraw -->
+  <div class="card">
+    <h3>Withdraw</h3>
+    <form onsubmit="withdraw(event)">
+      <input type="number" id="withdrawAmount" placeholder="Amount" required>
+      <button type="submit">Withdraw</button>
+    </form>
+  </div>
+
+  <!-- Smart Transfer -->
+  <div class="card">
+    <h3>Smart Transfer</h3>
+    <form onsubmit="transfer(event)">
+      <input type="email" id="transferEmail" placeholder="Receiver Email" required>
+      <input type="number" id="transferAmount" placeholder="Amount" required>
+      <button type="submit">Transfer</button>
+    </form>
+  </div>
+
+<button onclick="googleLogin()">Login with Google</button>
+
+
+</div>
+</div>
+
+<script type="module">
+
+// Import Firebase
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+// YOUR FIREBASE CONFIG HERE
+const firebaseConfig = {
+  apiKey: "PASTE_YOURS",
+  authDomain: "PASTE_YOURS",
+  projectId: "PASTE_YOURS",
+  storageBucket: "PASTE_YOURS",
+  messagingSenderId: "PASTE_YOURS",
+  appId: "PASTE_YOURS"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+// Google Login
+window.googleLogin = function() {
+
+  signInWithPopup(auth, provider)
+  .then((result) => {
+
+    const user = result.user;
+
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    document.getElementById("userEmail").innerText = user.email;
+
+  })
+  .catch((error) => {
+    alert("Google Login Failed");
+  });
+
+}
+
+</script>
+
+</body>
+</html>
